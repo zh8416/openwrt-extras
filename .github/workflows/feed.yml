@@ -52,8 +52,8 @@ jobs:
           cd src
           ./scripts/feeds update -a
           ./scripts/feeds install -a
-          printf '%%s\n' 'src-git smpackage https://github.com/kenzok8/small-package' >> openwrt/feeds.conf.default
-          printf '%%s\n' 'src-git honk https://github.com/kenzok8/openwrt-honk' >> openwrt/feeds.conf.default
+          printf '%s\n' 'src-git smpackage https://github.com/kenzok8/small-package' >> feeds.conf.default
+          printf '%s\n' 'src-git honk https://github.com/kenzok8/openwrt-honk' >> feeds.conf.default
 
       - name: Generate shards
         id: gen
@@ -157,8 +157,8 @@ jobs:
           cd openwrt
           ./scripts/feeds update -a
           ./scripts/feeds install -a
-          printf '%%s\n' 'src-git smpackage https://github.com/kenzok8/small-package' >> openwrt/feeds.conf.default
-          printf '%%s\n' 'src-git honk https://github.com/kenzok8/openwrt-honk' >> openwrt/feeds.conf.default
+          printf '%s\n' 'src-git smpackage https://github.com/kenzok8/small-package' >> openwrt/feeds.conf.default
+          printf '%s\n' 'src-git honk https://github.com/kenzok8/openwrt-honk' >> openwrt/feeds.conf.default
 
           make defconfig
           df -hT / /mnt
